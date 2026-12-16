@@ -225,33 +225,6 @@ namespace MediaPipeTasksVision {
 		NativeHandle Constructor (MPPEmbedding [] embeddings, nint timestampInMilliseconds);
 	}
 
-	[Static]
-	partial interface CFunctions {
-		// NSString * _Nullable MPPRunningModeDisplayName (MPPRunningMode runningMode) __attribute__((always_inline));  
-		[DllImport ("MediaPipeTasksVision")]
-		[return: NullAllowed]
-		static extern NSString MPPRunningModeDisplayName (MPPRunningMode runningMode);
-
-		// MPPCoreRunningMode MPPCoreRunningModeFromVisionRunningMode (MPPRunningMode runningMode) __attribute__((always_inline));
-		[DllImport ("MediaPipeTasksVision")]
-		static extern MPPCoreRunningMode MPPCoreRunningModeFromVisionRunningMode (MPPRunningMode runningMode);
-	}
-
-	[Static]
-	partial interface Constants {
-		// const MPPImageSourceType MPPImageSourceTypeImage;
-		[Field ("MPPImageSourceTypeImage", "__Internal")]
-		nint MPPImageSourceTypeImage { get; }
-
-		// const MPPImageSourceType MPPImageSourceTypePixelBuffer;
-		[Field ("MPPImageSourceTypePixelBuffer", "__Internal")]
-		nint MPPImageSourceTypePixelBuffer { get; }
-
-		// const MPPImageSourceType MPPImageSourceTypeSampleBuffer;
-		[Field ("MPPImageSourceTypeSampleBuffer", "__Internal")]
-		nint MPPImageSourceTypeSampleBuffer { get; }
-	}
-
 	// @interface MPPImage : NSObject
 	[BaseType (typeof (NSObject))]
 	[DisableDefaultCtor]

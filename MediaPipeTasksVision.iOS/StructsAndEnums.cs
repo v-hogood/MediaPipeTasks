@@ -54,6 +54,24 @@ namespace MediaPipeTasksVision {
 		LiveStream
 	}
 
+	public static class CFunctions {
+		public static string MPPRunningModeDisplayName (MPPRunningMode runningMode) =>
+			runningMode switch {
+				MPPRunningMode.Image => "Image",
+				MPPRunningMode.Video => "Video",
+				MPPRunningMode.LiveStream => "Live Stream",
+				_ => ""
+			};
+
+		public static MPPCoreRunningMode MMPCoreRunningModeFromVisionRunningMode (MPPRunningMode runningMode) =>
+			runningMode switch {
+				MPPRunningMode.Image => MPPCoreRunningMode.Image,
+				MPPRunningMode.Video => MPPCoreRunningMode.Video,
+				MPPRunningMode.LiveStream => MPPCoreRunningMode.LiveStream,
+				_ => MPPCoreRunningMode.Unspecified
+			};
+	}
+
 	[Native]
 	public enum MPPHandLandmark : ulong {
 		Wrist,
@@ -91,5 +109,12 @@ namespace MediaPipeTasksVision {
 		Positive = 1,
 		Negative = 2,
 		Lasso = 3
+	}
+
+	[Native]
+	public enum MPPImageSourceType : long {
+		Image = 0,
+		PixelBuffer = 1,
+		SampleBuffer = 2
 	}
 }

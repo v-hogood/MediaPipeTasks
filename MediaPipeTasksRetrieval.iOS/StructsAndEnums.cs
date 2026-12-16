@@ -61,8 +61,8 @@ namespace MediaPipeTasksRetrieval {
 
 	[Native]
 	public enum MPPImageSourceType : long {
-		MPPImageSourceTypeImage = 0,
-		MPPImageSourceTypePixelBuffer = 1,
-		MPPImageSourceTypeSampleBuffer = 2
+		Image = 0,
+		PixelBuffer = 1,
+		SampleBuffer = 2
 	}
 }

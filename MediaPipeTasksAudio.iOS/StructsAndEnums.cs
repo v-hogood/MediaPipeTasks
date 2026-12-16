@@ -20,14 +20,20 @@ namespace MediaPipeTasksAudio {
 		Stream
 	}
 
-	static class CFunctions {
-		// NSString * _Nonnull MPPAudioRunningModeDisplayName (MPPAudioRunningMode runningMode) __attribute__((always_inline));
-		[DllImport ("MediaPipeTasksAudio")]
-		static extern NSString MPPAudioRunningModeDisplayName (MPPAudioRunningMode runningMode);
+	public static class CFunctions {
+		public static string MPPAudioRunningModeDisplayName (MPPAudioRunningMode runningMode) =>
+			runningMode switch {
+				MPPAudioRunningMode.Clips => "Audio Clips",
+				MPPAudioRunningMode.Stream => "Audio Stream",
+				_ => ""
+			};
 
-		// MPPCoreRunningMode MMPCoreRunningModeFromAudioRunningMode (MPPAudioRunningMode runningMode) __attribute__((always_inline));
-		[DllImport ("MediaPipeTasksAudio")]
-		static extern MPPCoreRunningMode MMPCoreRunningModeFromAudioRunningMode (MPPAudioRunningMode runningMode);
+		public static MPPCoreRunningMode MMPCoreRunningModeFromAudioRunningMode (MPPAudioRunningMode runningMode) =>
+			runningMode switch {
+				MPPAudioRunningMode.Clips => MPPCoreRunningMode.AudioClips,
+				MPPAudioRunningMode.Stream => MPPCoreRunningMode.AudioStream,
+				_ => MPPCoreRunningMode.Unspecified
+			};
 	}
 
 	[Native]
