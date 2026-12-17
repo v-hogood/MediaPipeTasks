@@ -1,13 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="SwiftBindings.Sdk/11.1.4">
   <PropertyGroup>
+    <!-- Platform options: ios (default), macos, tvos, maccatalyst -->
     <TargetFramework>net10.0-ios</TargetFramework>
-    <Nullable>disable</Nullable>
-    <ImplicitUsings>true</ImplicitUsings>
-    <IsBindingProject>true</IsBindingProject>
-    <PackOnBuild>true</PackOnBuild>
-    <GeneratePackageOnBuild>$(PackOnBuild)</GeneratePackageOnBuild>
     <PackageId>MediaPipeTasksCommon.iOS</PackageId>
-    <PackageVersion>1.2.3</PackageVersion>
+    <PackageVersion>1.3.0</PackageVersion>
     <Authors>Howard Good</Authors>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <Owners>https://www.nuget.org/profiles/v-hogood</Owners>
@@ -19,32 +15,28 @@
     <Description>.NET iOS bindings for MediaPipe Tasks Common Library.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ObjcBindingApiDefinition Include="ApiDefinition.cs" />
-    <ObjcBindingCoreSource Include="StructsAndEnums.cs" />
+    <SwiftFramework Include="./MediaPipeTasksCommon.xcframework" />
+
+    <SwiftLinkFramework Include="Accelerate" />
+    <SwiftLinkFramework Include="AudioToolbox" />
+    <SwiftLinkFramework Include="AVFoundation" />
+    <SwiftLinkFramework Include="CoreGraphics" />
+    <SwiftLinkFramework Include="CoreImage" />
+    <SwiftLinkFramework Include="CoreMedia" />
+    <SwiftLinkFramework Include="CoreVideo" />
+    <SwiftLinkFramework Include="ImageIO" />
+    <SwiftLinkFramework Include="Metal" />
+    <SwiftLinkFramework Include="QuartzCore" />
+
+    <SwiftLinkLibrary Include="sqlite3" />
+    <SwiftLinkLibrary Include="c++" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="LICENSE" Pack="true" PackagePath="" />
   </ItemGroup>
-  <ItemGroup>
-    <NativeReference Include="MediaPipeTasksCommon.xcframework">
-      <Kind>Static</Kind>
-      <SmartLink>False</SmartLink>
-      <ForceLoad>True</ForceLoad>
-      <LinkerFlags>-ObjC -lsqlite3</LinkerFlags>
-      <Frameworks>AVFoundation Accelerate CoreGraphics CoreImage CoreMedia CoreVideo QuartzCore</Frameworks>
-    </NativeReference>
-    <NativeReference Include="MediaPipeTaskGraphs_library.xcframework">
-      <Kind>Static</Kind>
-      <SmartLink>False</SmartLink>
-      <ForceLoad>True</ForceLoad>
-    </NativeReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Remove="*.xcframework/**/*" />
-  </ItemGroup>
-  <Target Name="DownloadFile" BeforeTargets="BeforeBuild">
+  <Target Name="DownloadFile" BeforeTargets="BeforeBuild" Condition="!Exists('MediaPipeTasksCommon.xcframework')">
     <DownloadFile SourceUrl="https://raw.githubusercontent.com/google-ai-edge/mediapipe/refs/heads/master/LICENSE" DestinationFolder="." />
-    <DownloadFile SourceUrl="https://dl.google.com/cpdc/20261111-125016/MediaPipeTasksCommon-1.2.3.xcframework.zip" DestinationFolder="." />
-    <Microsoft.Build.Tasks.Unzip SourceFiles="MediaPipeTasksCommon-1.2.3.xcframework.zip" DestinationFolder="." />
-    <DownloadFile SourceUrl="https://dl.google.com/cpdc/20261111-125016/MediaPipeTaskGraphs-1.2.3.xcframework.zip" DestinationFolder="." />
-    <Microsoft.Build.Tasks.Unzip SourceFiles="MediaPipeTaskGraphs-1.2.3.xcframework.zip" DestinationFolder="." />
+    <DownloadFile SourceUrl="https://dl.google.com/cpdc/20261202-152103/MediaPipeTasksCommon-1.3.0.xcframework.zip" DestinationFolder="." />
+    <Microsoft.Build.Tasks.Unzip SourceFiles="MediaPipeTasksCommon-1.3.0.xcframework.zip" DestinationFolder="." />
   </Target>
 </Project>

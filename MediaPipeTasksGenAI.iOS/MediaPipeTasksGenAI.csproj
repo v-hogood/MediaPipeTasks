@@ -4,8 +4,6 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>true</ImplicitUsings>
     <IsBindingProject>true</IsBindingProject>
-    <PackOnBuild>true</PackOnBuild>
-    <GeneratePackageOnBuild>$(PackOnBuild)</GeneratePackageOnBuild>
     <PackageId>MediaPipeTasksGenAI.iOS</PackageId>
     <PackageVersion>0.10.35.1</PackageVersion>
     <Authors>Howard Good</Authors>

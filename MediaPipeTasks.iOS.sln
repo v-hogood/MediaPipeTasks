@@ -2,9 +2,9 @@
 # Visual Studio Version 16
 VisualStudioVersion = 25.0.1706.8
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaPipeTasksText", "MediaPipeTasksText.iOS\MediaPipeTasksText.csproj", "{B6C5A5C5-5150-4604-B826-A87936C62D6A}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaPipeTasksCommon", "MediaPipeTasksCommon.iOS\MediaPipeTasksCommon.csproj", "{BDEBC535-A8D5-4418-9941-C7244CD69212}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaPipeTasksText", "MediaPipeTasksText.iOS\MediaPipeTasksText.csproj", "{B6C5A5C5-5150-4604-B826-A87936C62D6A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediaPipeTasksVision", "MediaPipeTasksVision.iOS\MediaPipeTasksVision.csproj", "{F93FA319-8DF6-4D87-B9D9-EB336D18AB0F}"
 EndProject
