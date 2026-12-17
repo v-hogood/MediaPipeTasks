@@ -4,10 +4,8 @@
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <PackOnBuild>true</PackOnBuild>
-    <GeneratePackageOnBuild>$(PackOnBuild)</GeneratePackageOnBuild>
     <PackageId>MediaPipeTasksText.Android</PackageId>
-    <PackageVersion>1.2.3</PackageVersion>
+    <PackageVersion>1.3.0</PackageVersion>
     <Authors>Howard Good</Authors>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <Owners>https://www.nuget.org/profiles/v-hogood</Owners>
@@ -24,9 +22,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="LICENSE" Pack="true" PackagePath="" />
-    <AndroidMavenLibrary Include="com.google.mediapipe:tasks-text" Version="1.2.3" Repository="Google" VerifyDependencies="false" />
+    <AndroidMavenLibrary Include="com.google.mediapipe:tasks-text" Version="1.3.0" Repository="Google" VerifyDependencies="false" />
   </ItemGroup>
-  <Target Name="DownloadFile" BeforeTargets="_ExtractAar">
+  <Target Name="DownloadFile" BeforeTargets="BeforeBuild">
     <DownloadFile SourceUrl="https://raw.githubusercontent.com/google-ai-edge/mediapipe/refs/heads/master/LICENSE" DestinationFolder="." />
   </Target>
 </Project>
